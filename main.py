@@ -6,6 +6,7 @@ when the variable is not set).
 
 Deterministic: no network, no randomness, no wall clock, no model calls.
 The output is byte-for-byte the same on every run.
+Validated before writing: one sentence, 1-199 characters, plain ASCII.
 """
 
 import os
@@ -16,7 +17,18 @@ JOKE = (
 )
 
 
+def _validate(text: str) -> None:
+    # Gate from RULES.txt: 1-199 chars, one sentence, not whitespace-only.
+    # Fail loudly instead of submitting a bad entry.
+    if not text or text != text.strip() or not 1 <= len(text) <= 199:
+        raise ValueError("entry must be 1-199 non-blank characters")
+    if text.count(".") != 1 or not text.endswith("."):
+        raise ValueError("entry must be exactly one sentence")
+    text.encode("ascii")  # grader reads UTF-8; keep it plain ASCII
+
+
 def main() -> None:
+    _validate(JOKE)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
