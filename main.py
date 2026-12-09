@@ -7,13 +7,16 @@ when the variable is not set).
 Deterministic: no network, no randomness, no wall clock, no model calls.
 The output is byte-for-byte the same on every run.
 Validated before writing: one sentence, 1-199 characters, plain ASCII.
+v2 (2026-12-09): 187 characters — winner pattern from the make.fun
+rankings research: full character budget, concrete details, twist last.
 """
 
 import os
 
 JOKE = (
-    "Our manager calls every meeting 'a quick sync' because 'a slow, "
-    "pointless gathering' would not fit on the calendar invite."
+    "Our manager renamed our 9am Monday stand-up 'a quick sync' after "
+    "it hit 47 minutes, because calling it 'a slow, pointless gathering "
+    "of twelve people' would not fit on the calendar invite."
 )
 
 
@@ -33,7 +36,10 @@ def main() -> None:
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     # Write exactly the joke, no trailing newline, so entry.txt is
-    # byte-for-byte one sentence of 122 characters (1-199 required).
+    # byte-for-byte one sentence of 187 characters (1-199 required).
+    # v2 uses nearly the full budget, like the winning entries do:
+    # concrete details (9am Monday, 47 minutes, twelve people) and the
+    # punchline as the final clause.
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(JOKE)
     os.chmod(path, 0o644)
